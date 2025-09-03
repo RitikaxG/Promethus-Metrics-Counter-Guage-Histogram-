@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 15s
+
+# List of jobs prometheus will scrape
+scrape_configs:
+  - job_name : 'nodejs-app'
+    static_configs:
+    - targets: ['node-app:3000'] # network address from where prometheus will scrape

@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  node-app:
+    build: ./ # where to start build
+    ports: 
+      - "3000:3000"
+    networks:
+      - monitoring # Network name
+
+  prometheus:
+    image: prom/prometheus:latest
+    volumes: 
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    ports: 
+      - "9090:9090"
+    networks:
+      - monitoring
+
+  grafana:
+    image: grafana/grafana:latest
+    platform: linux/arm64
+    ports:
+      - "3001:3000"
+    networks:
+      - monitoring
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - ./grafana.ini:/etc/grafana/grafana.ini # Bind Mount
+      - grafana-data:/var/lib/grafana # Persistent Data ( Give volume name and store it in host machine )
+
+networks:
+  monitoring:
+
+volumes:
+  prometheus-data:
+  grafana-data:
